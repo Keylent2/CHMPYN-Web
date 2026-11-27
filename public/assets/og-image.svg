@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0877ce" />
+      <stop offset="1" stop-color="#015daa" />
+    </linearGradient>
+    <clipPath id="icon-shape"><rect x="518" y="72" width="164" height="164" rx="30" /></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)" />
+  <circle cx="600" cy="154" r="175" fill="#ffffff" opacity=".045" />
+  <image href="chmpyn-app-icon.png" x="518" y="72" width="164" height="164" preserveAspectRatio="xMidYMid slice" clip-path="url(#icon-shape)" />
+  <text x="600" y="370" text-anchor="middle" fill="#ffffff" font-family="Poppins, Arial, sans-serif" font-size="70" font-weight="800" letter-spacing="14">CHMPYN</text>
+  <text x="600" y="445" text-anchor="middle" fill="#d5ecff" font-family="Poppins, Arial, sans-serif" font-size="25" font-weight="500" letter-spacing="1.2">Every Athlete. Every Team. Every Journey.</text>
+</svg>
