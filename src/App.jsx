@@ -693,7 +693,7 @@ function DownloadSection() {
         </div>
 
         <div className="store-badges">
-          <a href="#" target="_blank" rel="noopener noreferrer">
+          <a href="https://play.google.com/store/apps/details?id=com.anshriya.chmpynapp" target="_blank" rel="noopener noreferrer">
             <img src={`${A}google-play.png`} alt="Get it on Google Play" loading="lazy" />
             <span className="store-badges__subtext">Click here to download from Google Play</span>
           </a>
