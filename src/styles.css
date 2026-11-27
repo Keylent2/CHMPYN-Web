@@ -49,11 +49,9 @@ button { font: inherit; }
 .logo__mark {
   width: 31px;
   height: 31px;
+  flex: 0 0 31px;
+  object-fit: cover;
   border-radius: 9px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: linear-gradient(145deg, #0877ce, #015daa);
   box-shadow: 0 7px 16px rgba(1, 93, 170, .28);
 }
 .logo__word { font-size: 17px; font-weight: 800; letter-spacing: .25em; }
@@ -592,7 +590,8 @@ button { font: inherit; }
 }
 .app-splash__icon {
   width: 56px; height: 56px; border-radius: 14px;
-  background: rgba(255,255,255,.18); display: grid; place-items: center;
+  object-fit: cover;
+  box-shadow: 0 8px 22px rgba(0, 27, 61, .24);
 }
 .app-splash__name { font-size: 16px; font-weight: 800; letter-spacing: .18em; }
 
@@ -1414,7 +1413,6 @@ button { font: inherit; }
   .phone--hero-left .phone__screen,
   .phone--hero-right .phone__screen { inset: 0; }
   .phone--hero-left .app-splash__icon { width: 32px; height: 32px; border-radius: 8px; }
-  .phone--hero-left .app-splash__icon svg { width: 16px; height: 16px; }
   .phone--hero-left .app-splash__name { font-size: 9px; }
 
   /* Hero phone inner UI – smaller for mobile */

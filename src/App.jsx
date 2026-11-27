@@ -149,7 +149,7 @@ const journeySteps = [
 function Logo({ light = false }) {
   return (
     <HomeLink className={`logo ${light ? 'logo--light' : ''}`} aria-label="CHMPYN home">
-      <span className="logo__mark"><Trophy size={17} strokeWidth={2.2} /></span>
+      <img className="logo__mark" src={`${A}chmpyn-app-icon.png`} alt="" aria-hidden="true" />
       <span className="logo__word">CHMPYN</span>
     </HomeLink>
   );
@@ -335,7 +335,7 @@ function SplashScreen({ className = '' }) {
   return (
     <PhoneShell className={className}>
       <div className="app-splash">
-        <div className="app-splash__icon"><Trophy size={28} strokeWidth={2} /></div>
+        <img className="app-splash__icon" src={`${A}chmpyn-app-icon.png`} alt="" aria-hidden="true" />
         <span className="app-splash__name">CHMPYN</span>
       </div>
     </PhoneShell>
