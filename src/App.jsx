@@ -149,7 +149,7 @@ const journeySteps = [
 function Logo({ light = false }) {
   return (
     <HomeLink className={`logo ${light ? 'logo--light' : ''}`} aria-label="CHMPYN home">
-      <img className="logo__mark" src={`${A}chmpyn-app-icon.png`} alt="" aria-hidden="true" />
+      <img className="logo__mark" src="/chmpyn-app-icon-dark.svg" alt="" aria-hidden="true" />
       <span className="logo__word">CHMPYN</span>
     </HomeLink>
   );
@@ -213,12 +213,12 @@ function Navbar() {
     <header className="nav-shell">
       <div className="nav container">
         <Logo />
-        <nav className="nav__links" aria-label="Primary navigation">
-          {navLinks.map(({ href, label }) => (
-            <HomeLink key={href} className={activeHash === href ? 'active' : ''} hash={href}>{label}</HomeLink>
-          ))}
-        </nav>
         <div className="nav__right">
+          <nav className="nav__links" aria-label="Primary navigation">
+            {navLinks.map(({ href, label }) => (
+              <HomeLink key={href} className={activeHash === href ? 'active' : ''} hash={href}>{label}</HomeLink>
+            ))}
+          </nav>
           <HomeLink className="button button--primary button--nav" hash="#download">Download App</HomeLink>
           <button
             className="hamburger"
@@ -335,7 +335,7 @@ function SplashScreen({ className = '' }) {
   return (
     <PhoneShell className={className}>
       <div className="app-splash">
-        <img className="app-splash__icon" src={`${A}chmpyn-app-icon.png`} alt="" aria-hidden="true" />
+        <img className="app-splash__icon" src="/chmpyn-app-icon-dark.svg" alt="" aria-hidden="true" />
         <span className="app-splash__name">CHMPYN</span>
       </div>
     </PhoneShell>
