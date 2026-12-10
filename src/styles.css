@@ -915,10 +915,10 @@ button { font: inherit; }
 .download-section .eyebrow { margin: 0 0 14px; }
 .download-section h2 { font-size: 48px; }
 .download-section__inner > div:first-child > p { max-width: 380px; margin: 17px 0 0; color: #315170; font-size: 14px; line-height: 1.7; }
-.store-badges { justify-self: end; padding-right: 40px; }
-.store-badges img { width: 180px; height: auto; }
-.store-badges a { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; }
-.store-badges__subtext { font-size: 11px; color: #6e8cab; font-weight: 500; }
+.store-badges { justify-self: end; padding-right: 40px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.store-badges img { width: 180px; height: auto; display: block; }
+.store-badges a { display: block; transition: opacity .18s ease, transform .18s ease; }
+.store-badges a:hover { opacity: .85; transform: translateY(-1px); }
 
 /* ------------------------------ CONTACT US ------------------------------ */
 .contact-section {
@@ -1821,6 +1821,7 @@ button { font: inherit; }
   .store-badges {
     justify-self: center;
     padding-right: 0;
+    align-items: center;
   }
 
   .store-badges img {

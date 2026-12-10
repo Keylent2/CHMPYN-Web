@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 68" role="img" aria-label="Download on the App Store">
+  <title>Download on the App Store</title>
+  <!-- Badge fills same proportional area as Google Play PNG (content: 180x54 within 220x68) -->
+  <rect x="20" y="12" width="180" height="54" rx="9" fill="#000"/>
+  <rect x="20.5" y="12.5" width="179" height="53" rx="8.5" fill="none" stroke="#a6a6a6" stroke-width="1"/>
+  <!-- Apple logo leaf (offset: +20x, +23y into padded badge) -->
+  <path fill="#fff" d="M25.6 7c1.5-1.9 2.5-4.5 2.2-7.1-2.1.1-4.8 1.5-6.3 3.3-1.4 1.6-2.6 4.3-2.3 6.8 2.4.2 4.9-1.3 6.4-3z" transform="translate(20 23)"/>
+  <!-- Apple logo body -->
+  <path fill="#fff" d="M32 9.5c-2.7-.1-5 1.6-6.3 1.6-1.3 0-3.4-1.5-5.6-1.5-2.9.1-5.5 1.7-6.9 4.4-3 5.1-.8 12.8 2 17 1.4 2 2.9 4.2 5.1 4.1 2 0 2.8-1.3 5.2-1.3 2.4 0 3.1 1.3 5.2 1.3 2.2 0 3.6-2 4.9-4 1-1.4 1.7-2.8 2.2-4.2-5.4-2-6-9.3-.4-12.2-1.5-2-3.6-3.2-5.4-3.2z" transform="translate(20 23)"/>
+  <!-- Download on the -->
+  <text x="65" y="35" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="11" letter-spacing=".5">Download on the</text>
+  <!-- App Store -->
+  <text x="64" y="53" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="600" letter-spacing="-.3">App Store</text>
+</svg>

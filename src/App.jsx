@@ -689,13 +689,15 @@ function DownloadSection() {
         <div>
           <Eyebrow>DOWNLOAD APP</Eyebrow>
           <h2>Take CHMPYN<br /><span>Everywhere</span></h2>
-          <p>Available on Android. Manage teams, track performance, and stay connected from anywhere no laptop required.</p>
+          <p>Available on Android and iOS. Manage teams, track performance, and stay connected from anywhere no laptop required.</p>
         </div>
 
         <div className="store-badges">
           <a href="https://play.google.com/store/apps/details?id=com.anshriya.chmpynapp" target="_blank" rel="noopener noreferrer">
             <img src={`${A}google-play.png`} alt="Get it on Google Play" loading="lazy" />
-            <span className="store-badges__subtext">Click here to download from Google Play</span>
+          </a>
+          <a href="https://apps.apple.com/us/app/chmpyn/id6841868234" target="_blank" rel="noopener noreferrer">
+            <img src={`${A}app-store.svg`} alt="Download on the App Store" loading="lazy" />
           </a>
         </div>
       </div>
@@ -833,12 +835,14 @@ function Footer() {
             Connecting athletes, coaches, teams &amp; scouts.<br />
             Supporting every journey.
           </p>
+          {/* Social media links — add real URLs when accounts are ready
           <div className="socials">
-            <a href="javascript:void(0)" aria-label="Instagram"><Instagram size={14} /></a>
-            <a href="javascript:void(0)" aria-label="Facebook"><Facebook size={14} /></a>
-            <a href="javascript:void(0)" aria-label="LinkedIn"><Linkedin size={14} /></a>
-            <a href="javascript:void(0)" aria-label="YouTube"><Youtube size={14} /></a>
+            <a href="" aria-label="Instagram"><Instagram size={14} /></a>
+            <a href="" aria-label="Facebook"><Facebook size={14} /></a>
+            <a href="" aria-label="LinkedIn"><Linkedin size={14} /></a>
+            <a href="" aria-label="YouTube"><Youtube size={14} /></a>
           </div>
+          */}
         </div>
 
         <div className="footer__column">
@@ -852,7 +856,8 @@ function Footer() {
 
         <div className="footer__column footer__download">
           <h3>DOWNLOAD APP</h3>
-          <HomeLink hash="#download">Google Play</HomeLink>
+          <a href="https://play.google.com/store/apps/details?id=com.anshriya.chmpynapp" target="_blank" rel="noopener noreferrer">Google Play</a>
+          <a href="https://apps.apple.com/us/app/chmpyn/id6841868234" target="_blank" rel="noopener noreferrer">App Store</a>
         </div>
       </div>
 
