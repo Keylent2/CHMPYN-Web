@@ -26,6 +26,9 @@ img { display: block; max-width: 100%; }
 button { font: inherit; }
 .container { width: min(var(--container), calc(100% - 160px)); margin: 0 auto; }
 
+/* Scroll offset — accounts for fixed navbar height */
+#home, #about, #download, #contact { scroll-margin-top: 110px; }
+
 /* ------------------------------ NAV ------------------------------ */
 .nav-shell {
   height: 110px;

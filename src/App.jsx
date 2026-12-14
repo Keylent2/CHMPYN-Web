@@ -181,19 +181,24 @@ function Navbar() {
 
   useEffect(() => {
     const ids = navLinks.map((l) => l.href.slice(1));
+    const noHighlightIds = ['download'];
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActiveHash(`#${entry.target.id}`);
+            if (noHighlightIds.includes(entry.target.id)) {
+              setActiveHash('');
+            } else {
+              setActiveHash(`#${entry.target.id}`);
+            }
           }
         });
       },
       { rootMargin: '-33% 0px -66% 0px', threshold: 0 },
     );
 
-    ids.forEach((id) => {
+    [...ids, ...noHighlightIds].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -228,10 +233,10 @@ function Navbar() {
         <div className="nav__right">
           <nav className="nav__links" aria-label="Primary navigation">
             {navLinks.map(({ href, label }) => (
-              <HomeLink key={href} className={activeHash === href ? 'active' : ''} hash={href}>{label}</HomeLink>
+              <HomeLink key={href} className={activeHash === href ? 'active' : ''} hash={href} onNavigate={() => setActiveHash(href)}>{label}</HomeLink>
             ))}
           </nav>
-          <HomeLink className="button button--primary button--nav" hash="#download">Download App</HomeLink>
+          <HomeLink className="button button--primary button--nav" hash="#download" onNavigate={() => setActiveHash('')}>Download App</HomeLink>
           <button
             className="hamburger"
             onClick={() => setMenuOpen((o) => !o)}
@@ -249,9 +254,9 @@ function Navbar() {
           <X size={20} />
         </button>
         {navLinks.map(({ href, label }) => (
-          <HomeLink key={href} className={activeHash === href ? 'active' : ''} hash={href}>{label}</HomeLink>
+          <HomeLink key={href} className={activeHash === href ? 'active' : ''} hash={href} onNavigate={() => { setActiveHash(href); closeMenu(); }}>{label}</HomeLink>
         ))}
-        <HomeLink className="button button--primary mobile-nav__download" hash="#download">Download App</HomeLink>
+        <HomeLink className="button button--primary mobile-nav__download" hash="#download" onNavigate={() => { setActiveHash(''); closeMenu(); }}>Download App</HomeLink>
       </nav>
     </header>
   );
@@ -942,6 +947,12 @@ function ResponsiveArtboard({ children }) {
   );
 }
 
+function RouteScrollReset() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [pathname]);
+  return null;
+}
+
 function ScrollToTop() {
   const [visible, setVisible] = useState(false);
 
@@ -1177,7 +1188,7 @@ function waitForElement(sectionId, attempts = 0) {
   }
 }
 
-function HomeLink({ children, className, hash = '' }) {
+function HomeLink({ children, className, hash = '', onNavigate }) {
   const navigate = useNavigate();
   const location = useLocation();
   const sectionId = hash ? hash.replace('#', '') : '';
@@ -1185,6 +1196,7 @@ function HomeLink({ children, className, hash = '' }) {
 
   const handleClick = (e) => {
     e.preventDefault();
+    onNavigate?.();
     if (location.pathname !== '/') {
       navigate('/');
       if (sectionId) {
@@ -1258,6 +1270,7 @@ export default function App() {
           </ResponsiveArtboard>
         } />
       </Routes>
+      <RouteScrollReset />
       <ScrollToTop />
     </ErrorBoundary>
   );
