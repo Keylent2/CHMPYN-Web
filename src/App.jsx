@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
 
 import {
   Activity,
@@ -37,7 +38,11 @@ import {
   Youtube,
 } from 'lucide-react';
 
-const A = '/assets/';
+const ASSETS = '/assets/';
+
+// Design system — artboard dimensions must match styles.css breakpoints
+const DESIGN_WIDTH = 1442;               // px width of the Figma artboard
+const DESKTOP_ARTBOARD_BREAKPOINT = 1100; // min-width where artboard scaling activates
 
 const features = [
   {
@@ -176,35 +181,42 @@ function Navbar() {
 
   useEffect(() => {
     const ids = navLinks.map((l) => l.href.slice(1));
-    const onScroll = () => {
-      const threshold = window.innerHeight / 3;
-      let active = ids[0];
-      for (let i = ids.length - 1; i >= 0; i--) {
-        const el = document.getElementById(ids[i]);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= threshold) {
-          active = ids[i];
-          break;
-        }
-      }
-      setActiveHash(`#${active}`);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveHash(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: '-33% 0px -66% 0px', threshold: 0 },
+    );
+
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    const html = document.documentElement;
     const body = document.body;
+    const count = parseInt(body.dataset.scrollLocks || '0', 10);
     if (menuOpen) {
-      html.style.overflow = 'hidden';
+      body.dataset.scrollLocks = count + 1;
       body.style.overflow = 'hidden';
     } else {
-      html.style.overflow = '';
-      body.style.overflow = '';
+      const next = Math.max(0, count - 1);
+      body.dataset.scrollLocks = next;
+      if (next === 0) body.style.overflow = '';
     }
-    return () => { html.style.overflow = ''; body.style.overflow = ''; };
+    return () => {
+      const c = Math.max(0, parseInt(body.dataset.scrollLocks || '0', 10) - 1);
+      body.dataset.scrollLocks = c;
+      if (c === 0) body.style.overflow = '';
+    };
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
@@ -231,7 +243,7 @@ function Navbar() {
         </div>
       </div>
 
-      {menuOpen && <div className="mobile-overlay" onClick={closeMenu} />}
+      {menuOpen && <button className="mobile-overlay" onClick={closeMenu} aria-label="Close menu" />}
       <nav className={`mobile-nav ${menuOpen ? 'mobile-nav--open' : ''}`} aria-label="Mobile navigation">
         <button className="mobile-nav__close" onClick={closeMenu} aria-label="Close menu">
           <X size={20} />
@@ -350,7 +362,7 @@ function DashboardScreen({ className = '', variant = 'player' }) {
         <div className="app-header">
           <div className="app-user">
             {isCoach ? (
-              <img className="app-avatar app-avatar--img" src={`${A}v5-proof-1.png`} alt="David Thompson" />
+              <img className="app-avatar app-avatar--img" src={`${ASSETS}v5-proof-1.png`} alt="David Thompson" />
             ) : (
               <div className="app-avatar app-avatar--player"><User size={18} /></div>
             )}
@@ -694,10 +706,10 @@ function DownloadSection() {
 
         <div className="store-badges">
           <a href="https://play.google.com/store/apps/details?id=com.anshriya.chmpynapp" target="_blank" rel="noopener noreferrer">
-            <img src={`${A}google-play.png`} alt="Get it on Google Play" loading="lazy" />
+            <img src={`${ASSETS}google-play.png`} alt="Get it on Google Play" loading="lazy" />
           </a>
           <a href="https://apps.apple.com/us/app/chmpyn/id6841868234" target="_blank" rel="noopener noreferrer">
-            <img src={`${A}app-store.svg`} alt="Download on the App Store" loading="lazy" />
+            <img src={`${ASSETS}app-store.svg`} alt="Download on the App Store" loading="lazy" />
           </a>
         </div>
       </div>
@@ -826,7 +838,7 @@ function FinalCTA() {
 
 function Footer() {
   return (
-    <footer className="footer" id="contact">
+    <footer className="footer" id="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
           <Logo light />
@@ -869,9 +881,6 @@ function Footer() {
   );
 }
 
-const DESIGN_WIDTH = 1442;
-const DESKTOP_ARTBOARD_BREAKPOINT = 1100;
-
 function ResponsiveArtboard({ children }) {
   const artboardRef = useRef(null);
   const [viewportWidth, setViewportWidth] = useState(() =>
@@ -879,41 +888,27 @@ function ResponsiveArtboard({ children }) {
   );
   const [contentHeight, setContentHeight] = useState('auto');
 
-  // Immediately measure when children change to avoid stale height
-  useEffect(() => {
-    if (artboardRef.current) {
-      setContentHeight(artboardRef.current.scrollHeight);
-    }
-  }, [children]);
-
   useEffect(() => {
     let frame = 0;
 
-    const updateViewport = () => {
+    const observer = new ResizeObserver((entries) => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        setViewportWidth(window.innerWidth);
-        if (artboardRef.current) {
-          setContentHeight(artboardRef.current.scrollHeight);
+        for (const entry of entries) {
+          if (entry.target === document.documentElement) {
+            setViewportWidth(window.innerWidth);
+          } else if (entry.target === artboardRef.current) {
+            setContentHeight(artboardRef.current.scrollHeight);
+          }
         }
       });
-    };
-
-    updateViewport();
-    window.addEventListener('resize', updateViewport, { passive: true });
-    window.visualViewport?.addEventListener('resize', updateViewport, { passive: true });
-
-    const observer = new ResizeObserver(() => {
-      if (artboardRef.current) {
-        setContentHeight(artboardRef.current.scrollHeight);
-      }
     });
+
+    observer.observe(document.documentElement);
     if (artboardRef.current) observer.observe(artboardRef.current);
 
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('resize', updateViewport);
-      window.visualViewport?.removeEventListener('resize', updateViewport);
       observer.disconnect();
     };
   }, []);
@@ -1162,39 +1157,8 @@ function TermsConditions() {
   );
 }
 
-const LEGAL_PATHS = new Set(['/privacy-policy', '/terms']);
-
-function getRoute() {
-  if (typeof window === 'undefined') return '/';
-  const path = window.location.pathname;
-  return LEGAL_PATHS.has(path) ? path : '/';
-}
-
-function useRoute() {
-  const [route, setRoute] = useState(getRoute);
-
-  useEffect(() => {
-    const onPopState = () => setRoute(getRoute());
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  return route;
-}
-
-function navigate(e, path) {
-  e.preventDefault();
-  window.history.pushState(null, '', path);
-  window.scrollTo({ top: 0 });
-  window.dispatchEvent(new PopStateEvent('popstate'));
-}
-
 function LegalLink({ to, children, className }) {
-  return (
-    <a href={to} className={className} onClick={(e) => navigate(e, to)}>
-      {children}
-    </a>
-  );
+  return <Link to={to} className={className}>{children}</Link>;
 }
 
 function scrollToSection(sectionId) {
@@ -1214,31 +1178,26 @@ function waitForElement(sectionId, attempts = 0) {
 }
 
 function HomeLink({ children, className, hash = '' }) {
+  const navigate = useNavigate();
+  const location = useLocation();
   const sectionId = hash ? hash.replace('#', '') : '';
   const href = sectionId ? `/#${sectionId}` : '/';
-  return (
-    <a
-      href={href}
-      className={className}
-      onClick={(e) => {
-        e.preventDefault();
-        const currentRoute = getRoute();
-        if (currentRoute !== '/') {
-          window.history.pushState(null, '', '/');
-          window.dispatchEvent(new PopStateEvent('popstate'));
-          if (sectionId) {
-            requestAnimationFrame(() => waitForElement(sectionId));
-          }
-        } else if (sectionId) {
-          scrollToSection(sectionId);
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }}
-    >
-      {children}
-    </a>
-  );
+
+  const handleClick = (e) => {
+    e.preventDefault();
+    if (location.pathname !== '/') {
+      navigate('/');
+      if (sectionId) {
+        requestAnimationFrame(() => waitForElement(sectionId));
+      }
+    } else if (sectionId) {
+      scrollToSection(sectionId);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  return <a href={href} className={className} onClick={handleClick}>{children}</a>;
 }
 
 class ErrorBoundary extends React.Component {
@@ -1265,40 +1224,40 @@ class ErrorBoundary extends React.Component {
 }
 
 export default function App() {
-  const route = useRoute();
-  const isPrivacy = route === '/privacy-policy';
-  const isTerms = route === '/terms';
-
   return (
     <ErrorBoundary>
       <Navbar />
-      {isPrivacy ? (
-        <ResponsiveArtboard>
-          <main><PrivacyPolicy /></main>
-          <Footer />
-        </ResponsiveArtboard>
-      ) : isTerms ? (
-        <ResponsiveArtboard>
-          <main><TermsConditions /></main>
-          <Footer />
-        </ResponsiveArtboard>
-      ) : (
-        <ResponsiveArtboard>
-          <main>
-            <Hero />
-            <Overview />
-            <Growth />
-            <Collaboration />
-            <Roles />
-            <Scouts />
-            <JourneyPath />
-            <DownloadSection />
-            <ContactUs />
-            <FinalCTA />
-          </main>
-          <Footer />
-        </ResponsiveArtboard>
-      )}
+      <Routes>
+        <Route path="/privacy-policy" element={
+          <ResponsiveArtboard>
+            <main><PrivacyPolicy /></main>
+            <Footer />
+          </ResponsiveArtboard>
+        } />
+        <Route path="/terms" element={
+          <ResponsiveArtboard>
+            <main><TermsConditions /></main>
+            <Footer />
+          </ResponsiveArtboard>
+        } />
+        <Route path="*" element={
+          <ResponsiveArtboard>
+            <main>
+              <Hero />
+              <Overview />
+              <Growth />
+              <Collaboration />
+              <Roles />
+              <Scouts />
+              <JourneyPath />
+              <DownloadSection />
+              <ContactUs />
+              <FinalCTA />
+            </main>
+            <Footer />
+          </ResponsiveArtboard>
+        } />
+      </Routes>
       <ScrollToTop />
     </ErrorBoundary>
   );
